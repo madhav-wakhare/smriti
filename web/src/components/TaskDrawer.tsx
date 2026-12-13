@@ -129,7 +129,7 @@ function TaskBody({ id, onClose }: { id: number; onClose: () => void }) {
         {/* settings column */}
         <aside className="space-y-5 border-t border-line p-5 md:border-t-0 md:border-l md:p-6">
           <Setting label="Status">
-            <Tabs<TaskStatus> value={t.status} onChange={(v) => close.setStatus(v)} tabs={TASK_STATUS.map((s) => ({ value: s.value, label: s.value === "todo" ? "To do" : s.label }))} />
+            <Tabs<TaskStatus> className="grid! w-full grid-cols-2" value={t.status} onChange={(v) => close.setStatus(v)} tabs={TASK_STATUS.map((s) => ({ value: s.value, label: s.value === "todo" ? "To do" : s.label }))} />
           </Setting>
 
           <Setting label="Priority">

@@ -29,6 +29,7 @@ import { useActions } from "../Layout";
 const COLUMNS: { status: TaskStatus; label: string; hint: string }[] = [
   { status: "todo", label: "To do", hint: "Nothing waiting." },
   { status: "doing", label: "Doing", hint: "Drag a task here when you start it." },
+  { status: "hold", label: "On hold", hint: "Blocked or paused. Drag a task here to park it." },
   { status: "done", label: "Done", hint: "Nothing finished in this period." },
 ];
 const DONE_SHOWN = 6;
@@ -50,10 +51,11 @@ export function Board({ tasks, projectId, showProject, doneLabel }: { tasks: Tas
   const shown = local ?? tasks;
 
   const columns = useMemo(() => {
-    const m: Record<TaskStatus, Task[]> = { todo: [], doing: [], done: [] };
+    const m: Record<TaskStatus, Task[]> = { todo: [], doing: [], hold: [], done: [] };
     for (const t of shown) m[t.status].push(t);
     m.todo.sort(byPosition);
     m.doing.sort(byPosition);
+    m.hold.sort(byPosition);
     m.done.sort((a, b) => (b.done_at ?? "").localeCompare(a.done_at ?? ""));
     return m;
   }, [shown]);
@@ -113,7 +115,7 @@ export function Board({ tasks, projectId, showProject, doneLabel }: { tasks: Tas
       }}
       onDragEnd={onEnd}
     >
-      <div className="grid items-start gap-4 md:grid-cols-3">
+      <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-4">
         {COLUMNS.map((c) => (
           <Column
             key={c.status}

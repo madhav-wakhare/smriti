@@ -104,7 +104,7 @@ function Body({ r }: { r: WeekReport }) {
         <Box title="Carried over" hint={r.carried.length || undefined}>
           <List
             empty="Nothing carried over."
-            items={r.carried.map((t) => ({ id: t.id, title: t.title, meta: t.status === "doing" ? "In progress" : "", open: () => a.openTask(t.id) }))}
+            items={r.carried.map((t) => ({ id: t.id, title: t.title, meta: t.status === "doing" ? "In progress" : t.status === "hold" ? "On hold" : "", open: () => a.openTask(t.id) }))}
           />
         </Box>
         <Box title="Sources finished" hint={r.sources_done.length || undefined}>

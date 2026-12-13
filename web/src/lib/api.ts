@@ -1,6 +1,6 @@
 /** Typed client for the Smriti API. Shapes follow docs/SPEC.md section 3. */
 
-export type TaskStatus = "todo" | "doing" | "done";
+export type TaskStatus = "todo" | "doing" | "hold" | "done";
 export type SourceKind = "topic" | "article" | "book" | "video";
 export type SourceStatus = "queued" | "active" | "done";
 export type Repeat = "none" | "daily" | "weekdays" | "weekly" | "monthly";

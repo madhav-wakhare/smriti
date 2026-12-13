@@ -15,7 +15,7 @@ from ..errors import invalid, not_found
 
 router = APIRouter(prefix="/api", tags=["tasks"])
 
-Status = Literal["todo", "doing", "done"]
+Status = Literal["todo", "doing", "hold", "done"]
 Repeat = Literal["none", "daily", "weekdays", "weekly", "monthly"]
 STEP = 1000.0  # gap between positions in a fresh column
 EVENT_FIELDS = ("status", "priority", "planned_on", "due_on", "due_time", "title")

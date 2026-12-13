@@ -74,8 +74,22 @@ def migrate(path: str) -> int:
             if number <= current:
                 continue
             script = file.read_text()
-            conn.executescript(
-                f"BEGIN;\n{script}\nINSERT INTO schema_version (version) VALUES ({number});\nCOMMIT;")
+            # Foreign keys go off for the migration, so a table can be rebuilt (SQLite's 12-step way)
+            # without its children cascading. They are checked before the commit and turned back on.
+            conn.execute("PRAGMA foreign_keys = OFF")
+            try:
+                conn.executescript(f"BEGIN;\n{script}\nINSERT INTO schema_version (version) VALUES ({number});")
+                broken = conn.execute("PRAGMA foreign_key_check").fetchall()
+                if broken:
+                    conn.execute("ROLLBACK")
+                    raise RuntimeError(f"migration {file.name} broke {len(broken)} foreign keys")
+                conn.execute("COMMIT")
+            except Exception:
+                if conn.in_transaction:
+                    conn.execute("ROLLBACK")
+                raise
+            finally:
+                conn.execute("PRAGMA foreign_keys = ON")
             log.info("migration applied", extra={"version": number, "file": file.name})
             current = number
         return current

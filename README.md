@@ -23,7 +23,7 @@ link, book details from Open Library), and you can turn those off.
     </td>
     <td width="50%" valign="top">
       <b>Tasks: board</b><br>
-      <sub>To do, Doing and Done. Drag a card to move it. Children show their parent (↳ WORK-1), parents their progress (1/3).</sub><br><br>
+      <sub>To do, Doing, On hold and Done. Drag a card to move it. Children show their parent (↳ WORK-1), parents their progress (1/3).</sub><br><br>
       <img src="docs/screenshots/tasks-board.webp" alt="Board with three columns of task cards, some marked as children of another task">
     </td>
   </tr>
@@ -143,7 +143,8 @@ The weekend planner is not part of Smriti, so it is left behind.
 
 ### Work
 
-- Tasks live in projects and move from To do to Doing to Done. Each has a priority (Low, Medium, High
+- Tasks live in projects and move from To do to Doing to Done; a blocked or paused task goes On hold,
+  which keeps it off the Today plan and out of overdue until it is picked up again. Each has a priority (Low, Medium, High
   or Urgent), an optional due date, tags, a checklist, notes and a history of changes. A task can repeat
   daily, on weekdays, weekly or monthly.
 - Child tasks work like Jira's. Add a child from the parent's window, or link a task you already have;

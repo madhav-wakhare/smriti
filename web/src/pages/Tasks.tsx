@@ -304,7 +304,7 @@ type Sort = "title" | "status" | "priority" | "due_on" | "logged_min";
 function TaskList({ tasks }: { tasks: Task[] }) {
   const { openTask } = useActions();
   const [sort, setSort] = useState<{ by: Sort; desc: boolean }>({ by: "priority", desc: true });
-  const order = { todo: 0, doing: 1, done: 2 };
+  const order = { todo: 0, doing: 1, hold: 2, done: 3 };
   const rows = [...tasks].sort((a, b) => {
     const k = sort.by;
     const va = k === "status" ? order[a.status] : k === "due_on" ? a.due_on ?? "9999" : a[k];

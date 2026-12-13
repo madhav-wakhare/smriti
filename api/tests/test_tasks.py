@@ -138,3 +138,16 @@ def test_due_time_sits_on_the_due_date(client, project):
     assert r.status_code == 422
     bare = client.post("/api/tasks", json={"project_id": project["id"], "title": "x", "due_time": "10:00"})
     assert bare.status_code == 422
+
+
+def test_on_hold_is_a_status_and_parks_the_task(client, make_task):
+    """A task can be put on hold; it then stays off the Today plan and out of overdue until picked up."""
+    task = make_task(title="Waiting on access", planned_on="2000-01-01", due_on="2000-01-02")
+    held = client.post(f"/api/tasks/{task['id']}/move", json={"status": "hold"}).json()
+    assert held["status"] == "hold" and held["done_at"] is None
+    assert [t["title"] for t in client.get("/api/tasks?status=hold").json()] == ["Waiting on access"]
+    today = client.get("/api/today").json()
+    assert task["id"] not in [t["id"] for t in today["planned"] + today["overdue"]]
+    back = client.patch(f"/api/tasks/{task['id']}", json={"status": "todo"}).json()
+    assert back["status"] == "todo"
+    assert task["id"] in [t["id"] for t in client.get("/api/today").json()["planned"]]

@@ -46,7 +46,7 @@ projects(id, key TEXT UNIQUE NOT NULL, name TEXT NOT NULL, next_number INTEGER N
 tasks(id, project_id REFERENCES projects NOT NULL, number INTEGER NOT NULL,      -- key = PROJECT-number
       parent_id REFERENCES tasks ON DELETE SET NULL,
       title TEXT NOT NULL, body TEXT NOT NULL DEFAULT '',                         -- markdown
-      status TEXT NOT NULL DEFAULT 'todo' CHECK (status IN ('todo','doing','done')),
+      status TEXT NOT NULL DEFAULT 'todo' CHECK (status IN ('todo','doing','hold','done')),
       priority INTEGER NOT NULL DEFAULT 0 CHECK (priority BETWEEN 0 AND 4),       -- 0 none,1 low,2 medium,3 high,4 urgent
       planned_on TEXT, due_on TEXT, estimate_min INTEGER,
       repeat TEXT NOT NULL DEFAULT 'none' CHECK (repeat IN ('none','daily','weekdays','weekly','monthly')),
@@ -118,7 +118,7 @@ Lists return arrays. Times in responses are ISO UTC. Every object has `id`.
 ```ts
 Project  { id, key, name, archived: boolean, open_count: number, created_at }
 Task     { id, key: "WORK-12", project_id, project_key, parent_id|null, parent_key|null, title, body,
-           status: "todo"|"doing"|"done", priority: 0..4, planned_on|null, due_on|null, estimate_min|null,
+           status: "todo"|"doing"|"hold"|"done", priority: 0..4, planned_on|null, due_on|null, estimate_min|null,
            repeat, tags: string[], url|null, position, logged_min: number, checks_done: number,
            checks_total: number, children: number, children_done: number, created_at, updated_at, status_at, done_at|null }
 TaskFull Task & { checks: Check[], notes: Note[], sessions: Session[], events: Event[], subtasks: Task[],

@@ -81,6 +81,7 @@ export const PRIORITY: { value: Priority; label: string; tone: string }[] = [
 export const TASK_STATUS: { value: TaskStatus; label: string }[] = [
   { value: "todo", label: "To do" },
   { value: "doing", label: "Doing" },
+  { value: "hold", label: "On hold" },
   { value: "done", label: "Done" },
 ];
 
